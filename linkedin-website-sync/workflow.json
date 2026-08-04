@@ -1,6 +1,5 @@
 {
-  "name": "LinkedIn Posts → personal-website (weekly)",
-  "description": "Weekly cron: scrapes Alec's LinkedIn via Apify, filters to Alec's own posts (URL slug must contain /posts/alecfoster_), commits normalized JSON to alectivism/personal-website.",
+  "name": "LinkedIn Posts \u2192 personal-website (weekly)",
   "nodes": [
     {
       "name": "Every Sunday 6am",
@@ -198,13 +197,7 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "availableInMCP": true,
-    "binaryMode": "separate"
+    "executionOrder": "v1"
   },
-  "nodeGroups": [],
-  "activeVersionId": null,
-  "versionCounter": 16,
-  "sourceWorkflowId": null,
-  "activeVersion": null
+  "description": "Weekly cron: scrapes Alec's LinkedIn via Apify, filters to Alec's own posts (URL slug must contain /posts/alecfoster_), commits normalized JSON to alectivism/personal-website."
 }

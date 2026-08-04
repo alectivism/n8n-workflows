@@ -45,12 +45,17 @@ Every workflow here is something I built for myself, then sanitized so other peo
 2. n8n → **Workflows** → **Import from File**
 3. The workflow imports with placeholder credential IDs (`REPLACE_WITH_*`) that won't resolve. Open each node that uses an external service, create the matching credential, and select it.
 4. Point any Notion node at your own database ID.
-5. Run once manually, then activate.
+5. If the workflow's settings name an error workflow (`REPLACE_WITH_ERROR_WORKFLOW_ID`), point it at your own copy of [`error-handler-slack/`](error-handler-slack/) or clear the field.
+6. Run once manually, then activate.
+
+Import through the n8n UI. The public REST API (`POST /api/v1/workflows`) validates credential ownership and rejects `REPLACE_WITH_*` on typed credentials such as `airtableTokenApi` and `anthropicApi`. File import leaves those nodes unconfigured for you to fill in, which is the point.
 
 ## What's been sanitized
 
 - Credential references are placeholder IDs (`REPLACE_WITH_*`) — no API keys, OAuth tokens, or webhook secrets
-- Workflow `id`/`versionId` and personal identifiers (Notion database IDs, monitored account rosters) are placeholders or samples
+- Personal identifiers (Notion database IDs, Airtable base and table IDs, Slack channel IDs, monitored account rosters) are placeholders or invented samples
+- No instance identifiers: workflow `id`/`versionId`, the `errorWorkflow` reference, the n8n instance hostname, and n8n's `activeVersion` export blob (a second, older copy of every node plus publish history) are stripped or templated
+- Settings are reduced to portable ones. Instance preferences like `availableInMCP` and `binaryMode` are dropped
 - Public source lists (RSS feeds, subreddits) are left in as working examples — swap them for your own
 
 ## License
