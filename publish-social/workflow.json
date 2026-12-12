@@ -5,6 +5,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "content-publish",
+        "authentication": "headerAuth",
         "responseMode": "responseNode",
         "options": {}
       },
@@ -12,6 +13,12 @@
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_WEBHOOK_SECRET_CREDENTIAL_ID",
+          "name": "Webhook secret"
+        }
+      },
       "position": [
         200,
         400

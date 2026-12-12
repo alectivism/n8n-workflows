@@ -6,6 +6,12 @@
       "name": "Web Capture Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_WEBHOOK_SECRET_CREDENTIAL_ID",
+          "name": "Webhook secret"
+        }
+      },
       "position": [
         100,
         400
@@ -13,6 +19,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "content-capture",
+        "authentication": "headerAuth",
         "responseMode": "onReceived",
         "options": {}
       }

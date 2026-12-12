@@ -4,7 +4,7 @@ One webhook → publishes the same post to X, Bluesky, Threads, and LinkedIn wit
 
 ## What it does
 
-A POST to the webhook (path `content-publish`) with a body like:
+A POST to the webhook (path `content-publish`), with your secret in the `X-Webhook-Secret` header and a body like:
 
 ```json
 {
@@ -26,8 +26,9 @@ Routes per the `channels` array and posts to each enabled platform. Channels not
 1. Import `workflow.json` (n8n → **Workflows** → **Import from File**).
 2. **X** posts through an n8n OAuth2 credential. Create it and select it on the X node — the placeholder `REPLACE_WITH_*_CREDENTIAL_ID` won't resolve until you do.
 3. **Bluesky**, **Threads**, and **LinkedIn** authenticate through n8n instance **Variables** read by Code nodes, not the credential store. Set: `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, `THREADS_USER_ID`, `THREADS_ACCESS_TOKEN`, `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_AUTHOR_URN` (e.g. `urn:li:person:xxxx`).
-4. Set the workflow **Active** and copy the production webhook URL from the trigger node.
-5. POST to it from your content pipeline.
+4. **Webhook secret:** create a **Header Auth** credential with the name `X-Webhook-Secret` and a long random value (`openssl rand -hex 32`), and select it on the Webhook node. n8n then answers 403 to any request without it. With no secret, anyone who finds the URL can post to your accounts.
+5. Set the workflow **Active** and copy the production webhook URL from the trigger node.
+6. POST to it from your content pipeline, sending that header.
 
 ## Credentials and variables
 

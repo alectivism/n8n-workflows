@@ -4,7 +4,7 @@ Webhook endpoint for a browser extension or share target. Scrapes a URL through 
 
 ## How it works
 
-- **Trigger:** webhook — POST to `/content-capture`
+- **Trigger:** webhook — POST to `/content-capture`, with your secret in the `X-Webhook-Secret` header
 - **Nodes:** 11
 - **Sink:** normalized rows in a Notion database (the shared intake DB for the pipeline)
 
@@ -63,6 +63,7 @@ Every credential ID in the JSON is a placeholder (`REPLACE_WITH_*`). After impor
 
 | Node | Credential | Type | Value |
 |---|---|---|---|
+| Web Capture Webhook | Webhook secret | HTTP Header Auth | Name `X-Webhook-Secret`, Value a long random string (`openssl rand -hex 32`). n8n answers 403 to any request without it. |
 | Scrape via Jina Reader | Jina Reader | HTTP Header Auth | Name `Authorization`, Value `Bearer jina_...` (optional; the free tier works keyless) |
 | Scrape via Firecrawl | Firecrawl API | HTTP Header Auth | Name `Authorization`, Value `Bearer fc-...` |
 | Save to Notion | Notion account | Notion API | Your integration token |
