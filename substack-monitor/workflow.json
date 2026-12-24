@@ -323,7 +323,13 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify((() => {\n  const j = $json;\n  const ctx = $('Carry Article Context').item.json;\n  const title = (ctx.article_feed || 'Newsletter') + ' \u2014 ' + (ctx.article_title || 'Article');\n  return {\n    parent: { database_id: 'aaaaaaaa-0000-4000-8000-000000000001' },\n    properties: {\n      Title:          { title: [{ text: { content: title.substring(0, 200) } }] },\n      Type:           { select: { name: 'Source' } },\n      'Source Type':  { select: { name: 'web' } },\n      Episode:        { rich_text: [{ type: 'text', text: { content: (ctx.article_title || '').substring(0, 2000), link: ctx.article_url ? { url: ctx.article_url } : null } }] },\n      Published:      { date: { start: ctx.article_published || null } },\n      Comment:        { rich_text: [{ text: { content: ('Feed: ' + (ctx.article_feed || '') + ' | ' + (ctx.article_url || '')).substring(0, 2000) } }] }\n    }\n  };\n})()) }}",
         "options": {
-          "timeout": 30000
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 400
+            }
+          }
         }
       },
       "credentials": {
@@ -331,7 +337,10 @@
           "id": "REPLACE_WITH_HTTPHEADERAUTH_CREDENTIAL_ID",
           "name": "Notion API v2"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
     },
     {
       "name": "Notion: Create Idea",
@@ -363,7 +372,13 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify((() => {\n  const j = $json;\n  const src = $('Notion: Create Source').item.json;\n  const source_page_id = src.id || '';\n  const props = {\n    Title:                { title: [{ text: { content: (j.topic_headline || 'Untitled').substring(0, 200) } }] },\n    Type:                 { select: { name: 'Idea' } },\n    'Source Type':        { select: { name: 'web' } },\n    Episode:              { rich_text: [{ type: 'text', text: { content: (j.article_title || '').substring(0, 2000), link: j.article_url ? { url: j.article_url } : null } }] },\n    Published:            { date: { start: (j.article_published || null) } },\n    'Hot Take Potential': { select: { name: j.hot_take_potential || 'Medium' } },\n    Utility:              { select: { name: j.utility || 'Medium' } },\n    Relevance:            { select: { name: j.relevance || 'Medium' } },\n    Format:               { select: { name: j.format || 'Explainer' } },\n    Topics:               { multi_select: (j.merged_topics || []).map(t => ({ name: t })) },\n    Audience:             { multi_select: (j.audience || []).map(a => ({ name: a })) },\n    Summary:              { rich_text: [{ text: { content: (j.hook || '').substring(0, 2000) } }] },\n    'Extraction Model':   { select: { name: 'Sonnet 4.6' } },\n    'Transcript Source':  { select: { name: 'Firecrawl' } },\n    'Episode Source':     source_page_id ? { relation: [{ id: source_page_id }] } : { relation: [] }\n  };\n  const children = [\n    { object: 'block', type: 'heading_2', heading_2: { rich_text: [{ type: 'text', text: { content: 'Hook' } }] } },\n    { object: 'block', type: 'paragraph', paragraph: { rich_text: [{ type: 'text', text: { content: (j.hook || '').substring(0, 2000) } }] } },\n    { object: 'block', type: 'heading_2', heading_2: { rich_text: [{ type: 'text', text: { content: 'Draft Angle' } }] } },\n    { object: 'block', type: 'paragraph', paragraph: { rich_text: [{ type: 'text', text: { content: (j.draft_angle || '').substring(0, 2000) } }] } },\n    { object: 'block', type: 'heading_2', heading_2: { rich_text: [{ type: 'text', text: { content: 'Key Points' } }] } },\n    ...(j.key_points || []).map(p => ({ object: 'block', type: 'bulleted_list_item', bulleted_list_item: { rich_text: [{ type: 'text', text: { content: String(p).substring(0, 2000) } }] } })),\n    { object: 'block', type: 'heading_2', heading_2: { rich_text: [{ type: 'text', text: { content: 'Observations' } }] } },\n    ...(j.observations || []).map(p => ({ object: 'block', type: 'bulleted_list_item', bulleted_list_item: { rich_text: [{ type: 'text', text: { content: String(p).substring(0, 2000) } }] } })),\n    { object: 'block', type: 'heading_2', heading_2: { rich_text: [{ type: 'text', text: { content: 'Quotes' } }] } },\n    ...(j.quotes || []).map(q => ({ object: 'block', type: 'quote', quote: { rich_text: [{ type: 'text', text: { content: ('\"' + (q.quote || q.text || q) + '\"').substring(0, 2000) } }] } })),\n    { object: 'block', type: 'heading_2', heading_2: { rich_text: [{ type: 'text', text: { content: 'Why It Matters' } }] } },\n    { object: 'block', type: 'paragraph', paragraph: { rich_text: [{ type: 'text', text: { content: (j.why_it_matters || '').substring(0, 2000) } }] } },\n  ];\n  return { parent: { database_id: 'aaaaaaaa-0000-4000-8000-000000000001' }, properties: props, children };\n})()) }}",
         "options": {
-          "timeout": 30000
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 400
+            }
+          }
         }
       },
       "credentials": {
@@ -371,7 +386,10 @@
           "id": "REPLACE_WITH_HTTPHEADERAUTH_CREDENTIAL_ID",
           "name": "Notion API v2"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
     }
   ],
   "connections": {
