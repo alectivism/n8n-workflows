@@ -1,5 +1,7 @@
 # Content Pipeline: Reddit RSS Intake
 
+> **Retired. It was never finished and has no step that saves to Notion. Use [`reddit-ai-subreddits`](../reddit-ai-subreddits/).**
+
 Weekly cron over ~25 subreddit RSS feeds (AI, n8n, Claude, ML communities). Dedupes and files high-signal threads to Notion as content ideas.
 
 ## How it works

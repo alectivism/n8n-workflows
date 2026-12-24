@@ -1,5 +1,7 @@
 # Content Pipeline: RSS Intake
 
+> **Retired. Its chained RSS nodes overwrite each other, so it saved nothing for months. Use [`news-web-monitor`](../news-web-monitor/).**
+
 Daily cron over core industry feeds (AdExchanger, IAB, Digiday, TechCrunch AI). Dedupes and writes new items to a Notion content database. The original intake workflow.
 
 ## How it works
