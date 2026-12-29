@@ -19,7 +19,7 @@ Each runs on its own schedule, pulls from its source type, dedupes, and writes n
 | [`podcast-intake/`](podcast-intake/) | Twice-weekly: podcast RSS + Vimeo, transcribe, LLM topic extraction, write to Notion. Google Drive for transcripts. | ready to import |
 | [`x-thought-leader-monitor/`](x-thought-leader-monitor/) | Weekly cron over a roster of X accounts, LLM relevance scoring, keepers to Notion. | ready to import |
 | [`linkedin-profile-monitor/`](linkedin-profile-monitor/) | Weekly cron over a roster of LinkedIn profiles via a scraper API, new posts to Notion. | ready to import |
-| [`web-capture-webhook/`](web-capture-webhook/) | Webhook for a browser extension/share target. Scrapes a URL through Jina Reader, falls back to Firecrawl for JS-rendered pages, writes to Notion. | ready to import |
+| [`web-capture-webhook/`](web-capture-webhook/) | Webhook for a browser extension/share target. Scrapes a URL through Jina Reader (Firecrawl fallback), files the full text in Notion and turns it into one Claude-scored content idea. | ready to import |
 
 ## Publish + sync
 
