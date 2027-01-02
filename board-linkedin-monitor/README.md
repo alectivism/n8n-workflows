@@ -94,6 +94,6 @@ Import through the n8n UI, not the public REST API. `POST /api/v1/workflows` val
 
 ## Sanitized
 
-No API keys, tokens, or webhook secrets. The roster is 10 invented people with `example-` profile slugs, the voice prompt is templated, and credential IDs, Airtable base/table IDs, the Slack channel ID, and workflow `id`/`versionId` are placeholders.
+No API keys, tokens, or webhook secrets. The roster is 10 example people with `example-` profile slugs, the voice prompt is templated, and credential IDs, Airtable base/table IDs, the Slack channel ID, and workflow `id`/`versionId` are placeholders.
 
 MIT. Part of the [content pipeline](https://www.alecfoster.com/guides/content-pipeline) behind alecfoster.com.

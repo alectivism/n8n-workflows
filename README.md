@@ -60,7 +60,7 @@ Import through the n8n UI. The public REST API (`POST /api/v1/workflows`) valida
 ## What's been sanitized
 
 - Credential references are placeholder IDs (`REPLACE_WITH_*`) — no API keys, OAuth tokens, or webhook secrets
-- Personal identifiers (Notion database IDs, Airtable base and table IDs, Slack channel IDs, monitored account rosters) are placeholders or invented samples
+- Personal identifiers (Notion database IDs, Airtable base and table IDs, Slack channel IDs, monitored account rosters) are placeholders or examples
 - No instance identifiers: workflow `id`/`versionId`, the `errorWorkflow` reference, the n8n instance hostname, and n8n's `activeVersion` export blob (a second, older copy of every node plus publish history) are stripped or templated
 - Settings are reduced to portable ones. Instance preferences like `availableInMCP` and `binaryMode` are dropped
 - Public source lists (RSS feeds, subreddits) are left in as working examples — swap them for your own
